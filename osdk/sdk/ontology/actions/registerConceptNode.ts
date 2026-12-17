@@ -8,20 +8,32 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace scheduleVeterinaryVisit {
+export namespace registerConceptNode {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    appointmentId: {
-      displayName: 'AppointmentId';
+    canonicalLabel: {
+      displayName: 'CanonicalLabel';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    costEstimate: {
-      displayName: 'CostEstimate';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
-      type: 'double';
+      type: 'string';
+    };
+    classificationCode: {
+      displayName: 'ClassificationCode';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    conceptNodeId: {
+      displayName: 'ConceptNodeId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -47,28 +59,34 @@ export namespace scheduleVeterinaryVisit {
       nullable: false;
       type: 'string';
     };
-    herdId: {
-      displayName: 'HerdId';
+    hierarchyDepth: {
+      displayName: 'HierarchyDepth';
+      multiplicity: false;
+      nullable: false;
+      type: 'integer';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    procedureType: {
-      displayName: 'ProcedureType';
+    parentConceptCode: {
+      displayName: 'ParentConceptCode';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
-    scheduledDate: {
-      displayName: 'ScheduledDate';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
-      nullable: false;
-      type: 'timestamp';
+      nullable: true;
+      type: 'string';
     };
-    status: {
-      displayName: 'Status';
+    schemeEntryId: {
+      displayName: 'SchemeEntryId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -86,12 +104,16 @@ export namespace scheduleVeterinaryVisit {
   };
 
   /**
-   * Creates a new veterinary appointment linked to a herd record with a specified procedure type and date.
+   * Deterministically register a ISIC-0142 concept node from the official codebook.
    */
   export interface Params {
-    readonly appointmentId: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalLabel: ActionParam.PrimitiveType<'string'>;
 
-    readonly costEstimate?: ActionParam.PrimitiveType<'double'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly classificationCode: ActionParam.PrimitiveType<'string'>;
+
+    readonly conceptNodeId: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -101,13 +123,15 @@ export namespace scheduleVeterinaryVisit {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly herdId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly hierarchyDepth: ActionParam.PrimitiveType<'integer'>;
 
-    readonly procedureType: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly scheduledDate: ActionParam.PrimitiveType<'timestamp'>;
+    readonly parentConceptCode?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly status: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly schemeEntryId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,68 +141,71 @@ export namespace scheduleVeterinaryVisit {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Creates a new veterinary appointment linked to a herd record with a specified procedure type and date.
+     * Deterministically register a ISIC-0142 concept node from the official codebook.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: scheduleVeterinaryVisit.Params,
+      args: registerConceptNode.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<scheduleVeterinaryVisit.Params>,
+      args: ReadonlyArray<registerConceptNode.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Creates a new veterinary appointment linked to a herd record with a specified procedure type and date.
+ * Deterministically register a ISIC-0142 concept node from the official codebook.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} appointmentId
- * @param {ActionParam.PrimitiveType<"double">} [costEstimate]
+ * @param {ActionParam.PrimitiveType<"string">} canonicalLabel
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} classificationCode
+ * @param {ActionParam.PrimitiveType<"string">} conceptNodeId
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} [herdId]
- * @param {ActionParam.PrimitiveType<"string">} procedureType
- * @param {ActionParam.PrimitiveType<"timestamp">} scheduledDate
- * @param {ActionParam.PrimitiveType<"string">} status
+ * @param {ActionParam.PrimitiveType<"integer">} hierarchyDepth
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [parentConceptCode]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} [schemeEntryId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface scheduleVeterinaryVisit extends ActionDefinition<scheduleVeterinaryVisit.Signatures> {
+export interface registerConceptNode extends ActionDefinition<registerConceptNode.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'scheduleVeterinaryVisit';
-    description: 'Creates a new veterinary appointment linked to a herd record with a specified procedure type and date.';
-    displayName: 'Schedule Veterinary Visit';
+    apiName: 'registerConceptNode';
+    description: 'Deterministically register a ISIC-0142 concept node from the official codebook.';
+    displayName: 'Register Concept Node';
     modifiedEntities: {
-      VeterinaryAppointment: {
+      Isic0142ConceptNode: {
         created: true;
         modified: false;
       };
     };
-    parameters: scheduleVeterinaryVisit.ParamsDefinition;
-    rid: 'ri.action.schedule-veterinary-visit';
+    parameters: registerConceptNode.ParamsDefinition;
+    rid: 'ri.action.register-concept-node';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'schedule-veterinary-visit';
+    unsanitizedApiName: 'register-concept-node';
 
-    signatures: scheduleVeterinaryVisit.Signatures;
+    signatures: registerConceptNode.Signatures;
   };
-  apiName: 'scheduleVeterinaryVisit';
+  apiName: 'registerConceptNode';
   type: 'action';
-  unsanitizedApiName: 'schedule-veterinary-visit';
+  unsanitizedApiName: 'register-concept-node';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const scheduleVeterinaryVisit: scheduleVeterinaryVisit = {
-  apiName: 'scheduleVeterinaryVisit',
+export const registerConceptNode: registerConceptNode = {
+  apiName: 'registerConceptNode',
   type: 'action',
-  unsanitizedApiName: 'schedule-veterinary-visit',
+  unsanitizedApiName: 'register-concept-node',
   osdkMetadata: $osdkMetadata,
 };
